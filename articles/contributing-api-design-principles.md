@@ -113,7 +113,12 @@ This article lists these principles, and gives examples to help guide how to app
   - The @"Microsoft.Quantum.Canon.Delay" operation makes minimal assumptions
       about its input, and thus can be used to delay applications of either
       operations across the Q# standard library or as defined by users.
-  <!-- TODO: define bad example. -->
+
+  *Counter-example:*
+  - An operation like `DelayPauliRotation` that only accepts Pauli rotation
+      operations as input would be too specific and limit reusability. Users
+      needing to delay other types of operations would need separate functions,
+      leading to code duplication and reduced composability.
 
 - ✅ **DO** expose purely deterministic classical logic as
     as functions rather than operations.
